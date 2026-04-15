@@ -38,9 +38,8 @@ public class BookService {
 		User user = userRepository.getReferenceById(userId);
 		Set<BookDTO> books = new LinkedHashSet<BookDTO>();
 		user.getReservations().forEach((resa) -> {
-			if(!isNotGet(resa.getBook())) {
-				books.add(convert(resa.getBook()));
-			}
+			// On renvoie toutes les reservations, même si elles ont plus de 21 jours
+			books.add(convert(resa.getBook()));
 		});
 		return books;
 	}
