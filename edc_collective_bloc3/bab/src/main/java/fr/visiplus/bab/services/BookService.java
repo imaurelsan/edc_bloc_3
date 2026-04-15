@@ -38,27 +38,9 @@ public class BookService {
 		User user = userRepository.getReferenceById(userId);
 		Set<BookDTO> books = new LinkedHashSet<BookDTO>();
 		user.getReservations().forEach((resa) -> {
-			if(!isNotGet(resa.getBook())) {
 				books.add(convert(resa.getBook()));
-			}
 		});
 		return books;
-	}
-
-	public List<BookDTO> getBookBookedButNotGet() {	
-		return bookRepository.findAll().stream()
-				.filter((book) -> isNotGet(book))
-				.map((book) -> convert(book))
-				.collect(Collectors.toList());		
-	}
-	
-	private boolean isNotGet(final Book book) {
-		boolean booked = book.getStatus().equals(BookStatus.BOOKED);
-		if (booked) {
-			LocalDate bookedDate = book.getReservation().getDateResa();
-			LocalDate today = LocalDate.now();
-		}
-		return false;
 	}
 
 	public List<BookDTO> getBookByStatus(BookStatus status) {
