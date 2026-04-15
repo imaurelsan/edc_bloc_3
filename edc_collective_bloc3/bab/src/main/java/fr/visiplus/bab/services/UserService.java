@@ -3,12 +3,9 @@ package fr.visiplus.bab.services;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import fr.visiplus.bab.dtos.*;
 import org.springframework.stereotype.Service;
 
-import fr.visiplus.bab.dtos.BookDTO;
-import fr.visiplus.bab.dtos.LoginRequest;
-import fr.visiplus.bab.dtos.ReservationDTO;
-import fr.visiplus.bab.dtos.UserDTO;
 import fr.visiplus.bab.entities.Reservation;
 import fr.visiplus.bab.entities.User;
 import fr.visiplus.bab.repositories.UserRepository;
@@ -29,6 +26,21 @@ public class UserService {
 			userDTO = convert(user.get());
 		}
 		return Optional.ofNullable(userDTO);
+	}
+
+	public UserDTO register(RegisterRequest request) {
+
+		if (userRepository.existsByUsername(request.getUsername())) {
+			// Vérifier que le fait d'informer l'utilisateur que ce username est déja utilisé ne pose pas de problème de sécurité dans notre cas.
+			throw new RuntimeException("Erreur : Ce nom d'utilisateur est déjà utilisé.");
+		}
+
+		User user = new User();
+		user.setUsername(request.getUsername());
+		user.setPassword(request.getPassword());
+
+		User userCreated = userRepository.save(user);
+		return convert(userCreated);
 	}
 
 	private UserDTO convert(final User user) {		

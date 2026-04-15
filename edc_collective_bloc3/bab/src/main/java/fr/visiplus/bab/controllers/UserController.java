@@ -1,5 +1,6 @@
 package fr.visiplus.bab.controllers;
 
+import fr.visiplus.bab.dtos.RegisterRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,4 +24,8 @@ public class UserController {
 		return ResponseEntity.of(userService.login(login));		
 	}
 
+	@PostMapping("/register")
+	public UserDTO register(@RequestBody RegisterRequest request) {
+		return userService.register(request);
+	}
 }
