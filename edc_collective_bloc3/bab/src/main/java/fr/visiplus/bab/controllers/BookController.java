@@ -3,6 +3,7 @@ package fr.visiplus.bab.controllers;
 import java.util.List;
 import java.util.Set;
 
+import fr.visiplus.bab.entities.BookStatus;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,6 +39,11 @@ public class BookController {
 	@GetMapping("/{userId}")
 	public Set<BookDTO> getBooksByUserId(@PathVariable(name = "userId") Long userId) {		
 		return bookService.getBooksByUserId(userId);		
+	}
+
+	@GetMapping("/status/{status}")
+	public List<BookDTO> getBystatus(@PathVariable BookStatus status) {
+		return bookService.getBookByStatus(status);
 	}
 	
 	@PostMapping("/reserve/{bookId}/{userId}")
