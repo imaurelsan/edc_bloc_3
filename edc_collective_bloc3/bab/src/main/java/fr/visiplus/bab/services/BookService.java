@@ -57,11 +57,6 @@ public class BookService {
 		if (booked) {
 			LocalDate bookedDate = book.getReservation().getDateResa();
 			LocalDate today = LocalDate.now();
-
-			Period period = Period.between(bookedDate, today);
-			if(period.getYears() > 0 || period.getMonths() > 0 || period.getDays() > 21) {			
-				return true;
-			}			
 		}
 		return false;
 	}

@@ -22,7 +22,7 @@ INSERT INTO books (name, description, status) VALUES
   date_resa date NOT NULL);
 
 INSERT INTO reservations (book_id, user_id, date_resa) VALUES
-  (1,1,'2024-01-01'),
+  (1,1,'2026-04-14'),
   (2,2,'2024-03-03');
   
 CREATE TABLE users (
