@@ -4,7 +4,7 @@
 
 Dans les points forts, nous pourrions noter que l'API est facile à utiliser. Avec un nombre faible d'endpoints, nous sommes en capacité de gérer un système de réservation pour une bibliothèque.
 
-## Les limites de l'outil de suivie.
+## Les limites de l'outil de suivi.
 
 Premièrement, nous pouvons constater que dans l'état actuel, l'API ne retourne pas d'erreurs normalisées qui permettraient de mettre en place un client API robuste et lui aussi normalisé.
 Une amélioration serait de normaliser la gestion des erreurs avec le code erreur HTTP ainsi qu'un message explicatif.
