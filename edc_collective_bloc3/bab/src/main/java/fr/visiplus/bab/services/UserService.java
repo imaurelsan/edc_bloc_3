@@ -31,6 +31,22 @@ public class UserService {
 		return Optional.ofNullable(userDTO);
 	}
 
+	public Optional<UserDTO> register(final LoginRequest login) {
+		Optional<User> existingUser = this.userRepository.findByUsername(login.getUsername());
+		if (existingUser.isPresent()) {
+			return Optional.empty(); // Si l'utilisateur existe déjà, on retourne une réponse vide
+		}
+		
+		User newUser = new User();
+		newUser.setUsername(login.getUsername());
+		newUser.setPassword(login.getPassword());
+		
+		User savedUser = this.userRepository.save(newUser);
+		UserDTO userDTO = convert(savedUser);
+		
+		return Optional.of(userDTO);
+	}
+
 	private UserDTO convert(final User user) {		
 		UserDTO userDTO = new UserDTO(user.getId(), user.getUsername());
 		userDTO.getReservations().addAll(
