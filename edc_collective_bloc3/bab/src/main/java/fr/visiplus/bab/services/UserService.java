@@ -29,7 +29,11 @@ public class UserService {
 	}
 
 	public UserDTO register(RegisterRequest request) {
-		// TODO: ajouter une vérification. Le user name ne doit pas être utilisé
+
+		if (userRepository.existsByUsername(request.getUsername())) {
+			// Vérifier que le fait d'informer l'utilisateur que ce username est déja utilisé ne pose pas de problème de sécurité dans notre cas.
+			throw new RuntimeException("Erreur : Ce nom d'utilisateur est déjà utilisé.");
+		}
 
 		User user = new User();
 		user.setUsername(request.getUsername());
