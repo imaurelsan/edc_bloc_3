@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -63,6 +64,16 @@ public class BookService {
 			}			
 		}
 		return false;
+	}
+
+	public List<BookDTO> getBookByStatus(BookStatus status) {
+		Optional<List<Book>> books = bookRepository.findAllByStatus(status);
+		if (books.isEmpty()) {
+			throw new RuntimeException("Aucun livre dans cette liste");
+		}
+		List<Book> bookList = books.get();
+		List<BookDTO> bookDTOList = convert(bookList);
+		return bookDTOList;
 	}
 	
 	private List<BookDTO> convert(final List<Book> books) {
