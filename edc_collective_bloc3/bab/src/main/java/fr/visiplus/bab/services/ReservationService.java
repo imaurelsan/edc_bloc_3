@@ -46,7 +46,8 @@ public class ReservationService {
 			LocalDate today = LocalDate.now();
 
 			Period period = Period.between(resaDate, today);
-			if (period.getYears() == 0 && period.getMonths() == 0 && period.getDays() <= 3) {
+			// On doit garder la réservation pendant 7 jours, après on peut supprimer la réservation et permettre à un autre utilisateur de réserver le livre
+			if (period.getYears() == 0 && period.getMonths() == 0 && period.getDays() <= 7) {
 				throw new Exception();
 			} else {
 				reservationRepository.deleteById(book.getReservation().getId());
